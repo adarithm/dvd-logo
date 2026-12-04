@@ -2,7 +2,7 @@ use display_info::DisplayInfo;
 use macroquad::prelude::*;
 
 const PALETTE: [Color; 9] = [
-    Color::from_hex(0xFFA64D),
+    Color::from_hex(0xFF4D4D),
     Color::from_hex(0xFFA64D),
     Color::from_hex(0xA6FF4D),
     Color::from_hex(0x4DFF4D),
@@ -103,8 +103,11 @@ async fn amain() {
         }
 
         if bounced {
-
-            color_idx = (color_idx + 1) % PALETTE.len();
+            let mut rand_color = rand::gen_range(0, PALETTE.len());
+            while rand_color == color_idx {
+                rand_color = rand::gen_range(0, PALETTE.len());
+            }
+            color_idx = rand_color;
         }
 
         clear_background(BLACK);
